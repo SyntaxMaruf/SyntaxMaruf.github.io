@@ -127,6 +127,32 @@ window.portfolioProjects = [
     "detail": "I am Maruf Billah, a CSE student at Daffodil International University. I built this project in my 1st year, 3rd semester, using my own idea with AI assistance. This C app uses a linked list to manage student records, store course results, and calculate credit-based GPA for the listed courses. It also checks input and saves data for future use."
   },
   {
+    "id": "certificates",
+    "title": "Certificates & Achievements",
+    "category": "CERTIFICATE GALLERY / LEARNING JOURNEY",
+    "filters": [
+      "web"
+    ],
+    "tags": [
+      "Live Gallery",
+      "Certificates",
+      "Achievements"
+    ],
+    "description": "A public collection of my certificates from university activities, courses, contests and workshops. Browse the images and open each certificate in full size.",
+    "repo": "Certificate-",
+    "number": "06",
+    "visual": "certificate",
+    "appUrl": "https://syntaxmaruf.github.io/Certificate-/",
+    "appLabel": "Open Certificate Gallery",
+    "points": [
+      "Browse uploaded certificate images in a responsive gallery",
+      "Search by name and filter by folder",
+      "Open full-size previews and original images",
+      "New certificate uploads appear after refreshing the gallery"
+    ],
+    "detail": "My public certificate collection, with a dedicated gallery for learning milestones and achievements. It reads uploaded images directly from the Certificate repository, so there is no list to maintain by hand. Visitors can browse the collection on phone or desktop, search by name, filter folders and inspect the original images."
+  },
+  {
     "id": "portfolio",
     "title": "SyntaxMaruf Portfolio",
     "category": "WEB DEVELOPMENT / PERSONAL SITE",
@@ -139,7 +165,7 @@ window.portfolioProjects = [
       "JavaScript"
     ],
     "description": "A personal space for ideas, experiments, and the things I build for the web.",
-    "number": "06",
+    "number": "07",
     "visual": "web",
     "points": [
       "Responsive desktop & mobile layout",
@@ -283,3 +309,4 @@ window.verifiedRepos = [
     ]
   }
 ];
+
