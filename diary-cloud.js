@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, breakroom, request};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, sharedBreakroom, breakroom, request};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -70,6 +70,15 @@
   async function readState() {
     const [profile, days] = await Promise.all([sdk.getDoc(ref('meta', 'profile')), sdk.getDocs(col('days'))]);
     return {profile: unwrap(profile), entries: days.docs.map(unwrap).filter(Boolean), history: []};
+  }
+  async function sharedBreakroom(method='GET',patch){
+    await ready;if(error)throw error;
+    const target=sdk.doc(db,'sharedBreakRoom','catalog');
+    if(method==='GET'){const snapshot=await sdk.getDoc(target);return unwrap(snapshot)}
+    if(!user||user.uid!=='8aNbVdCkpbPIwa1efxzy8OILYzr1')throw Error('Only the verified owner can publish shared choices.');
+    if(!navigator.onLine)throw Error('Reconnect before publishing.');
+    writing++;
+    try{return await sdk.runTransaction(db,async tx=>{const current=unwrap(await tx.get(target)),next=window.ProgressDiaryBreakRoom.sharedMerge(current,patch);safeSize(next);tx.set(target,{schemaVersion:1,value:clean(next),updatedAt:sdk.serverTimestamp()});return next})}finally{writing--}
   }
   async function breakroom(method='GET',patch){
     await ready;
@@ -181,6 +190,7 @@
       const firebase=app.initializeApp({apiKey:'AIzaSyCHsUvpgd86IXUZYnEgRDL0CUGbOqH04ig',authDomain:'progressdairy-72561.firebaseapp.com',projectId:'progressdairy-72561',appId:'1:746537801100:web:cd0470559b3a97138232a9'});
       auth=sdk.getAuth(firebase); db=sdk.getFirestore(firebase);
       connectPublicStatistics();
+      sdk.onSnapshot(sdk.doc(db,'sharedBreakRoom','catalog'),snapshot=>{const value=unwrap(snapshot);if(value)window.dispatchEvent(new CustomEvent('progressdiary:catalog',{detail:value}))},()=>{});
       let initial=true;
       sdk.onAuthStateChanged(auth, async account => {
         user=account; error=null; stop.forEach(fn=>fn());stop=[];
@@ -218,5 +228,6 @@
   }
   start();
 })();
+
 
 
