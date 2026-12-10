@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, sharedBreakroom, breakroom, request};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, sharedBreakroom, setBreakroomVisibility, breakroom, request};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -80,7 +80,15 @@
     writing++;
     try{return await sdk.runTransaction(db,async tx=>{const current=unwrap(await tx.get(target)),next=window.ProgressDiaryBreakRoom.sharedMerge(current,patch);safeSize(next);tx.set(target,{schemaVersion:1,value:clean(next),updatedAt:sdk.serverTimestamp()});return next})}finally{writing--}
   }
-  async function breakroom(method='GET',patch){
+  async function setBreakroomVisibility(request){
+    await ready;if(error)throw error;
+    if(!user||user.uid!=='8aNbVdCkpbPIwa1efxzy8OILYzr1')throw Error('Only the verified owner can change shared visibility.');
+    if(!navigator.onLine)throw Error('Reconnect before changing visibility.');
+    const personalRef=ref('meta','breakroom'),sharedRef=sdk.doc(db,'sharedBreakRoom','catalog');writing++;
+    try{return await sdk.runTransaction(db,async tx=>{const personal=unwrap(await tx.get(personalRef)),shared=unwrap(await tx.get(sharedRef)),result=window.ProgressDiaryBreakRoom.visibilityMove(personal,shared,request);safeSize(result.personal);safeSize(result.shared);if(result.changedPersonal)tx.set(personalRef,{schemaVersion:1,value:clean(result.personal),updatedAt:sdk.serverTimestamp()});if(result.changedShared)tx.set(sharedRef,{schemaVersion:1,value:clean(result.shared),updatedAt:sdk.serverTimestamp()});return {personal:result.personal,shared:result.shared}})}finally{writing--}
+  }
+
+async function breakroom(method='GET',patch){
     await ready;
     if(error)throw error;
     if(!user)throw Error('Sign in again before saving break-room records.');
@@ -203,6 +211,7 @@
         say(user?'Loading your account diary…':'Browser-only diary · Continue with Google to sync phone and computer.');
         if(user) {
           countRegisteredAccount();
+          stop.push(sdk.onSnapshot(ref('meta','breakroom'),snapshot=>{if(!writing&&!snapshot.metadata.hasPendingWrites){const value=unwrap(snapshot);if(value)window.dispatchEvent(new CustomEvent('progressdiary:personal-breakroom',{detail:value}))}},()=>{}));
           for(const target of [ref('meta','profile'),col('days')]) {
             let first=true;
             stop.push(sdk.onSnapshot(target,snapshot=>{
