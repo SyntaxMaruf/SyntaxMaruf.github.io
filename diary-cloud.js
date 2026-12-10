@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, request};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, breakroom, request};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -70,6 +70,16 @@
   async function readState() {
     const [profile, days] = await Promise.all([sdk.getDoc(ref('meta', 'profile')), sdk.getDocs(col('days'))]);
     return {profile: unwrap(profile), entries: days.docs.map(unwrap).filter(Boolean), history: []};
+  }
+  async function breakroom(method='GET',patch){
+    await ready;
+    if(error)throw error;
+    if(!user)throw Error('Sign in again before saving break-room records.');
+    const target=ref('meta','breakroom');
+    if(method==='GET'){const snapshot=await sdk.getDoc(target);return snapshot.exists()?decode(snapshot.data().value):{events:[],notes:{},videos:[]}}
+    if(!navigator.onLine)throw Error('Reconnect to save this result.');
+    writing++;
+    try{return await sdk.runTransaction(db,async tx=>{const snapshot=await tx.get(target),state=snapshot.exists()?decode(snapshot.data().value):{events:[],notes:{},videos:[]};const next=window.ProgressDiaryBreakRoom.merge(state,patch);safeSize(next);tx.set(target,{schemaVersion:1,value:clean(next),updatedAt:sdk.serverTimestamp()});return next})}finally{writing--}
   }
   async function request(url, method = 'GET', body, reduce) {
     if (error) throw error;
@@ -208,4 +218,5 @@
   }
   start();
 })();
+
 
