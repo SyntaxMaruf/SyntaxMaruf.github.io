@@ -27,6 +27,31 @@ window.portfolioProjects = [
     "detail": "My original C programming idea, reimagined as a full-stack web app. ProgressDiary makes daily tracking simple with a visual weekly planner, honest daily logs, date-based reports and personal progress summaries. Continue with Google to access the same online diary across devices. View study achievement, routine match and spending in a three-line chart with a 10-day view. Browser-only mode and downloadable backups are also available. Idea by Maruf Billah, implemented with AI support."
   },
   {
+    "id": "roadready",
+    "title": "RoadReady Rent-A-Car",
+    "category": "C PROGRAMMING / DATA STRUCTURES",
+    "filters": [
+      "c"
+    ],
+    "tags": [
+      "C11",
+      "Linked List",
+      "DS Lab Project"
+    ],
+    "description": "From manual rental records to a clearer booking workflow. A third-semester C project with conflict checks, waiting requests and saved receipts.",
+    "repo": "RoadReady-Rent-A-Car",
+    "visual": "roadready",
+    "points": [
+      "Presented and accepted as our third-semester Data Structure Lab project",
+      "Manage cars, rental dates, booking conflicts and waiting requests",
+      "Use a singly linked list for bookings and arrays for the fleet",
+      "Save bookings locally and display rent, advance and due amounts",
+      "A local console prototype, with online rental operations as a future goal"
+    ],
+    "detail": "We built RoadReady with Team ROADREADY for our third-semester Data Structure Lab at Daffodil International University. A rental service still works manually; our goal is to help reduce avoidable errors and operating costs as we move toward an online system. Our teacher accepted the project, was pleased with our work, and encouraged further development. This release is a C console prototype with linked booking records, per-day availability checks, waiting requests, receipts and local file storage. The submitted final source is preserved. Idea by Maruf Billah, implemented with AI support.",
+    "number": "02"
+  },
+  {
     "id": "bus",
     "title": "DIU Bus Seat Booking System",
     "category": "C PROGRAMMING / CONSOLE APPLICATION",
@@ -40,7 +65,7 @@ window.portfolioProjects = [
     ],
     "description": "A C console app for reserving DIU bus seats, choosing stops, and checking route-based fares.",
     "repo": "DIU-Bus-Seat-Booking-System",
-    "number": "02",
+    "number": "03",
     "visual": "bus",
     "points": [
       "Choose a travel date, direction, trip, and stops",
@@ -64,7 +89,7 @@ window.portfolioProjects = [
     ],
     "description": "A complete ordering journey, from the first menu choice to the final cash memo.",
     "repo": "Restaurant-Order-System",
-    "number": "03",
+    "number": "04",
     "visual": "restaurant",
     "points": [
       "Multiple items & quantities",
@@ -88,7 +113,7 @@ window.portfolioProjects = [
     ],
     "description": "Track income, record daily expenses, and see your balance and monthly totals in one simple C app.",
     "repo": "Personal-Expense-Tracker",
-    "number": "04",
+    "number": "05",
     "visual": "expense",
     "points": [
       "Add income and expenses with a date, category, and note",
@@ -114,7 +139,7 @@ window.portfolioProjects = [
     ],
     "description": "Manage student records, course results, and GPA using a linked list in C.",
     "repo": "DIU-Student-Management-System",
-    "number": "05",
+    "number": "06",
     "visual": "student",
     "points": [
       "Add, view, edit, and delete student records",
@@ -140,7 +165,7 @@ window.portfolioProjects = [
     ],
     "description": "A public collection of my certificates from university activities, courses, contests and workshops. Browse the images and open each certificate in full size.",
     "repo": "Certificate-",
-    "number": "06",
+    "number": "07",
     "visual": "certificate",
     "appUrl": "https://syntaxmaruf.github.io/Certificate-/",
     "appLabel": "Open Certificate Gallery",
@@ -165,7 +190,7 @@ window.portfolioProjects = [
       "JavaScript"
     ],
     "description": "A personal space for ideas, experiments, and the things I build for the web.",
-    "number": "07",
+    "number": "08",
     "visual": "web",
     "points": [
       "Responsive desktop & mobile layout",
@@ -178,6 +203,38 @@ window.portfolioProjects = [
 ];
 
 window.verifiedRepos = [
+  {
+    "id": "roadready",
+    "name": "RoadReady-Rent-A-Car",
+    "description": "A Data Structure Lab rental prototype with linked bookings, waiting requests, receipts and a full program flowchart.",
+    "files": [
+      {
+        "name": "README.md",
+        "url": "https://github.com/SyntaxMaruf/RoadReady-Rent-A-Car/blob/main/README.md",
+        "type": "file"
+      },
+      {
+        "name": "Final_Rent_a_car.c",
+        "url": "https://github.com/SyntaxMaruf/RoadReady-Rent-A-Car/blob/main/Final_Rent_a_car.c",
+        "type": "file"
+      },
+      {
+        "name": "rent_a_car_flowchart.png",
+        "url": "https://github.com/SyntaxMaruf/RoadReady-Rent-A-Car/blob/main/rent_a_car_flowchart.png",
+        "type": "file"
+      },
+      {
+        "name": "roadready-banner.svg",
+        "url": "https://github.com/SyntaxMaruf/RoadReady-Rent-A-Car/blob/main/roadready-banner.svg",
+        "type": "file"
+      },
+      {
+        "name": ".gitignore",
+        "url": "https://github.com/SyntaxMaruf/RoadReady-Rent-A-Car/blob/main/.gitignore",
+        "type": "file"
+      }
+    ]
+  },
   {
     "id": "bus",
     "name": "DIU-Bus-Seat-Booking-System",
@@ -309,4 +366,3 @@ window.verifiedRepos = [
     ]
   }
 ];
-
