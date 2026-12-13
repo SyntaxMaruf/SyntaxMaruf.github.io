@@ -32,3 +32,6 @@ nav>a,.nav-cta,.motion-toggle,.text-link,.button,.hero-actions .button,.hero-act
 @media(prefers-reduced-motion:reduce){.button.primary,.project-open,.dialog-links>a.button{transition:none}.button.primary:hover,.project-open:hover,.dialog-links>a.button:hover{transform:none}}
 
 .project-open>span[aria-hidden="true"]{display:inline-flex;align-items:center;justify-content:center}.project-open .arrow-icon{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+
+/* Keep the original up-right project arrow clearly visible. */
+.project-open>span[aria-hidden="true"]{display:inline-flex!important;width:20px;height:20px;flex:0 0 20px;opacity:1!important;color:inherit}.project-open .arrow-icon{display:block!important;width:20px!important;height:20px!important;overflow:visible;opacity:1!important}.project-open .arrow-icon path{fill:none!important;stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
