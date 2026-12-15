@@ -1,7 +1,17 @@
 /* ProgressDiary interface language. Diary values and motivational text stay original. */
 (function(){
 'use strict';
-const pairs = `Overview|এক নজরে
+const pairs = `Gender|লিঙ্গ
+Male|পুরুষ
+Female|নারী
+Select Male or Female|পুরুষ অথবা নারী নির্বাচন করুন
+A small settings update|সেটিংসে একটি ছোট আপডেট
+Choose Male or Female in Settings to use the right prayer options.|নামাজের উপযুক্ত অপশন পেতে সেটিংসে পুরুষ অথবা নারী নির্বাচন করুন।
+Open settings|সেটিংস খুলুন
+Choose how prayer options appear. Saved records keep their original details.|নামাজের অপশন বেছে নিন। আগের সেভ করা তথ্য অপরিবর্তিত থাকবে।
+On time — Mosque|সময়মতো — মসজিদে
+On time — Home|সময়মতো — বাসায়
+Overview|এক নজরে
 Daily log|দিনের ডায়েরি
 Weekly routine|সাপ্তাহিক রুটিন
 Reports|প্রতিবেদন
@@ -341,3 +351,4 @@ document.documentElement.lang=language;
 for(const name of ['confirm','alert'])if(typeof window[name]==='function'){const original=window[name].bind(window);window[name]=message=>original(window.ProgressDiaryLanguage.text(message));}
 const style=document.createElement('style');style.textContent='html[lang="bn"] body,html[lang="bn"] .overview-refined{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif;line-height:1.7}html[lang="bn"] .eyebrow{letter-spacing:.03em} .diary-language-panel{grid-column:1/-1}.diary-language-panel select{display:block;min-height:48px;width:100%;max-width:420px;padding:10px 14px;border:1px solid #b9cbd8;border-radius:8px;background:white;color:#203d50;font:inherit}.diary-language-panel label{display:block;margin-bottom:8px;font-weight:600}';document.head.appendChild(style);
 })();
+

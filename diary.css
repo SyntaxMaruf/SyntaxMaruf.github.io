@@ -80,3 +80,6 @@
 
 
 .diary-views-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #cfe1e4;border-radius:24px;background:#edf6f5;color:#306574;font-size:12px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}.diary-views-badge strong{font-size:inherit}.topbar .account{flex-wrap:wrap}@media(max-width:700px){.diary-views-badge{font-size:10px;padding:5px 7px;gap:4px}.diary-views-badge svg{width:13px;height:13px}.topbar .account{gap:6px}.topbar{flex-wrap:wrap;gap:10px}}
+
+
+.required-setup-notices{margin:0 0 22px}.required-setup-notice{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border:1px solid #acd0cb;background:#edf7f3;border-radius:14px;color:#284e50}.required-setup-notice strong{display:block;font-size:15px}.required-setup-notice p{margin:5px 0 0;font-size:14px;line-height:1.7}.required-setup-notice button{flex-shrink:0;min-height:44px}.required-setup-notice+.required-setup-notice{margin-top:10px}#prayer-gender-setting{scroll-margin-top:110px}@media(max-width:700px){.required-setup-notice{align-items:stretch;flex-direction:column;padding:15px;gap:12px}.required-setup-notice button{align-self:flex-start}.required-setup-notice p{font-size:13px}}
