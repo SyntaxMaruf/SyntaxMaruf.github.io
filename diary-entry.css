@@ -74,3 +74,6 @@ body:has(.app-shell) .content{position:relative}
 body:has(.app-shell) .content:before{content:"";position:absolute;z-index:-1;inset:8px 18px 0;border-radius:24px;background:radial-gradient(ellipse at 15% 0%,#e7f1ef66,transparent 48%);pointer-events:none}
 body:has(.app-shell) .panel,body:has(.app-shell) .stat,body:has(.app-shell) .rhythm-panel{box-shadow:0 8px 28px #355f5c08}
 @media(max-width:700px){body:has(.app-shell) .content:before{inset:4px 5px 0}}
+
+/* The landing modal is the single sign-in entry point; keep the legacy account bar available but visually hidden there. */
+body:has(.landing) .cloud-account{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none!important}
