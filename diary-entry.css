@@ -54,4 +54,21 @@ body.pd-authenticated .panel,body.pd-authenticated .stat,body.pd-authenticated .
 @media(max-width:800px){.pd-auth-gate{padding:0 22px}.pd-gate-nav{height:68px}.pd-gate-hero{grid-template-columns:1fr;gap:0}.pd-gate-copy{padding:45px 0 8px}.pd-gate-copy h1{font-size:clamp(52px,13vw,70px);letter-spacing:-3px;margin:20px 0 15px}.pd-gate-lead{font-size:13px;margin-bottom:23px}.pd-gate-art{height:300px;min-height:280px;max-width:500px;width:100%;margin:auto}.pd-art-main{width:75%;padding:22px}.pd-art-title{margin-top:24px;font-size:22px}.pd-art-bars{height:70px;margin:20px 0 13px}.pd-art-float{right:2%;bottom:8%}.pd-gate-footer{height:auto;min-height:60px;flex-wrap:wrap;padding:13px 0;font-size:9px}.pd-gate-footer span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.pd-gate-glow,.pd-art-orbit,.pd-art-ring,.pd-art-main,.pd-art-float{animation:none!important}.pd-gate-google{transition:none}}
 
-.jumma-market-panel{border-color:#d6e6e4;background:linear-gradient(135deg,#f4faf8,#ffffff)}.jumma-market-options{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.jumma-market-options label{display:flex;align-items:center;gap:9px;min-width:115px;padding:12px 17px;border:1px solid #d7e6e3;border-radius:10px;background:#fff;color:#31545a;font-size:14px;font-weight:650;cursor:pointer}.jumma-market-options input{width:17px;height:17px;accent-color:#39877f}.jumma-market-options label:has(input:checked){border-color:#72aaa0;background:#eaf5f1}
+
+
+/* Prayer tracker: Friday Jumu’ah is a simple two-choice record. */
+.jummah-prayer-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.jummah-prayer-options{display:flex;align-items:center;gap:10px}
+.jummah-prayer-options label{display:flex;align-items:center;gap:8px;min-width:104px;padding:9px 15px;border:1px solid #d7e5e4;border-radius:9px;background:#f8fbfa;color:#31545a;font-size:13px;font-weight:650;cursor:pointer}
+.jummah-prayer-options input{width:16px;height:16px;accent-color:#39877f}
+.jummah-prayer-options label:has(input:checked){border-color:#6eaaa0;background:#e8f4f0;color:#245d58}
+body.pd-authenticated{background-color:#edf3f2;background-image:radial-gradient(ellipse at 12% 5%,#dcece8 0,transparent 34%),radial-gradient(ellipse at 91% 20%,#e1e9f3 0,transparent 35%),linear-gradient(135deg,#f1f6f4 0%,#f8fafb 46%,#edf3f6 100%);background-attachment:fixed}
+body.pd-authenticated .app-shell{background:transparent}
+body.pd-authenticated .main-wrap{background:transparent}
+body.pd-authenticated .content{position:relative}
+body.pd-authenticated .content:before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:80px 0 0 245px;background-image:radial-gradient(#7caaa51a .8px,transparent .8px);background-size:22px 22px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+body.pd-authenticated .topbar{background:#ffffffd9;border-bottom-color:#dfe9e8;backdrop-filter:blur(16px)}
+body.pd-authenticated .panel,body.pd-authenticated .stat,body.pd-authenticated .rhythm-panel{background:#ffffffdf;border-color:#e0eae8;box-shadow:0 12px 32px #294b4a0c,0 2px 7px #294b4a07}
+body.pd-authenticated .welcome-panel{background:linear-gradient(125deg,#e5f1ef,#eef2f8);border-color:#dce8e7;box-shadow:0 12px 30px #294b4a0b}
+body.pd-authenticated .panel-heading{border-color:#e8efee}
+@media(max-width:800px){body.pd-authenticated .content:before{inset:68px 0 0 0}.jummah-prayer-row{align-items:flex-start}.jummah-prayer-options{width:100%}.jummah-prayer-options label{flex:1;justify-content:center}}
