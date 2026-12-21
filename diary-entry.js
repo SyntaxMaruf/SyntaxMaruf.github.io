@@ -59,9 +59,20 @@
     button.addEventListener('click', () => {
       const login = nativeLogin();
       if (!login || login.disabled) { status.textContent = 'Google sign-in is still connecting. Please wait a moment.'; return; }
-      login.click();
       label.textContent = 'Waiting for Google…';
       button.disabled = true;
+      const cloud = window.ProgressDiaryCloud;
+      if (cloud && cloud.signIn) cloud.signIn().then(ok => {
+        if (!ok && !window.ProgressDiaryCloud?.signedIn) {
+          button.disabled = false;
+          label.textContent = 'Try Google sign-in again';
+          status.textContent = 'Google sign-in did not complete. Please try again.';
+        }
+      }).catch(() => {
+        button.disabled = false;
+        label.textContent = 'Try Google sign-in again';
+        status.textContent = 'Google sign-in did not complete. Please try again.';
+      });
     });
     const authChanged = event => {
       if (event.detail?.signedIn) signedIn();
