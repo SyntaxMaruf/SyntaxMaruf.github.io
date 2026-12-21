@@ -28,6 +28,16 @@
     const local = backdrop.querySelector('.landing-local-button');
     const close = backdrop.querySelector('.landing-auth-close');
     const error = backdrop.querySelector('.landing-auth-error');
+    const accountStatus = document.getElementById('cloud-status');
+    if (accountStatus) new MutationObserver(() => {
+      const message = accountStatus.textContent || '';
+      if (/sign-in failed|sign-in is unavailable|could not load/i.test(message)) {
+        error.textContent = message;
+        error.hidden = false;
+        google.disabled = false;
+        google.querySelector('span').textContent = 'Try Google sign-in again';
+      }
+    }).observe(accountStatus, {subtree:true,childList:true,characterData:true});
     const nativeLogin = () => document.getElementById('cloud-login');
     let allowLocalOnce = false;
     const isSignedIn = () => !!window.ProgressDiaryCloud?.signedIn;
