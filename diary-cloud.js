@@ -153,7 +153,7 @@ async function breakroom(method='GET',patch){
   }
   async function migrate(options={}) {
     const data = local();
-    if (!data?.profile && !data?.entries?.length) return;
+    if (!data?.profile && !data?.entries?.length && !data?.history?.length) return;
     if (!options.silent && !confirm('Connect this browser diary to ' + maskEmail(user.email) + '? Existing online dates will be kept. This browser copy will also be kept.')) return;
     $('cloud-migrate').disabled = true;
     writing++;
