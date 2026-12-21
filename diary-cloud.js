@@ -208,7 +208,7 @@ async function breakroom(method='GET',patch){
         placeAccount();
         $('cloud-login').hidden=!!user; $('cloud-login').disabled=false; $('cloud-logout').hidden=!user;
         $('cloud-migrate').hidden=!user||!local()?.profile||localStorage.getItem('progressdiary-connected-'+user?.uid)==='yes';
-        say(user?'Loading your account diary…':'Browser-only diary · Continue with Google to sync phone and computer.');
+        say(user?'Loading your account diary…':'Sign in with Google to unlock your private diary.');
         if(user) {
           countRegisteredAccount();
           stop.push(sdk.onSnapshot(ref('meta','breakroom'),snapshot=>{if(!writing&&!snapshot.metadata.hasPendingWrites){const value=unwrap(snapshot);if(value)window.dispatchEvent(new CustomEvent('progressdiary:personal-breakroom',{detail:value}))}},()=>{}));
