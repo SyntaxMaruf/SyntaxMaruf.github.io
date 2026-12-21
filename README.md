@@ -8,26 +8,27 @@ Idea is mine, implemented with AI support.
 ## 🌐 Live website
 https://syntaxmaruf.github.io/
 
-## 📓 ProgressDiary
+## 📓 ProgressDiary — Version 4.9.0
 Open [ProgressDiary](https://syntaxmaruf.github.io/progressdiary.html) from the portfolio.
 
-ProgressDiary includes a weekly planner, daily log, reports, motivation, settings, history, backups, and a personal break room. The entry page has a responsive, softly layered design and a Google-first sign-in option.
+ProgressDiary includes a weekly planner, daily log, reports, motivation, settings, history, backups, and a personal break room. The landing page and dashboard use a premium responsive design.
 
 ### Sign-in and data
-- Continue with Google to access the same account diary on supported devices.
+- Google sign-in is required to open any part of the diary.
+- There is no guest, local-only, or unsigned access mode.
+- Existing browser records are migrated to the signed-in Google account when available.
+- Migration keeps the original browser copy and preserves existing online records. Conflicting same-date browser records are retained in version history.
 - Account records are stored in the ProgressDiary Firebase project and sync through the app.
-- Browser-only mode is available when you prefer to keep records on one device.
-- Browser-only records are stored in that browser. They do not automatically sync to other devices.
 - Use History & backups to export and protect your records.
-- Signing in does not automatically merge an existing browser diary. Use the in-app connect option when offered, and review the records before relying on the account copy.
+- Friday Daily Log includes a Jumma Market Yes/No field.
 
 ## 🛠 Edit the website
 - `index.html`: portfolio home page and sections.
 - `styles.css`, `premium.css`, `readability.css`: portfolio design and readable text.
 - `progressdiary.html`: diary page entry point.
 - `diary.css`, `diary-entry.css`: diary layout and entry experience styles.
-- `diary.js`, `diary-entry.js`: diary application and entry interaction.
-- `diary-cloud.js`: Google account sign-in and cloud sync.
+- `diary.js`, `diary-entry.js`: diary application and mandatory authentication gate.
+- `diary-cloud.js`: Google account sign-in, migration and cloud sync.
 - `data.js`: portfolio project information and links.
 - `app.js`: project explorer, search and filters.
 - `motion.js`: portfolio animation controls.
@@ -36,4 +37,4 @@ ProgressDiary includes a weekly planner, daily log, reports, motivation, setting
 To rebuild the diary, extract its source, run `npm ci`, then `npx esbuild main.tsx --bundle --minify --jsx=automatic --outfile=diary.js`. Copy the stylesheet and public images beside the output; adjust image paths for the publishing directory.
 
 ## ✅ Checks
-The existing diary application and data-handling code were preserved. The visual update is added as a separate stylesheet and entry script. Test Google sign-in, browser-only mode, and account sync in the deployed site before using it for important records.
+The app now blocks the diary interface until Firebase confirms Google authentication. Existing browser data migration is designed to retain the original browser copy and existing online records. Test Google sign-in, migration, and account sync in the deployed site before using it for important records.
