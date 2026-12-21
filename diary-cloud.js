@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, sharedBreakroom, setBreakroomVisibility, breakroom, request};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, get hasLocalData(){const data=local();return !!(data?.profile||data?.entries?.length||data?.history?.length)}, migrate, sharedBreakroom, setBreakroomVisibility, breakroom, request};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -151,10 +151,10 @@ async function breakroom(method='GET',patch){
       throw err;
     } finally { writing--; }
   }
-  async function migrate() {
+  async function migrate(options={}) {
     const data = local();
     if (!data?.profile && !data?.entries?.length) return;
-    if (!confirm('Connect this browser diary to ' + maskEmail(user.email) + '? Existing online dates will be kept. This browser copy will also be kept.')) return;
+    if (!options.silent && !confirm('Connect this browser diary to ' + maskEmail(user.email) + '? Existing online dates will be kept. This browser copy will also be kept.')) return;
     $('cloud-migrate').disabled = true;
     writing++;
     try {
@@ -220,6 +220,7 @@ async function breakroom(method='GET',patch){
             },err=>{say('Sync unavailable: '+err.message+'. Your existing records have not been deleted.');}));
           }
         }
+        window.dispatchEvent(new CustomEvent('progressdiary:auth',{detail:{signedIn:!!user}}));
         if(initial){initial=false;resolveReady();} else refresh(true);
       },err=>{error=err;resolveReady();say('Google sign-in is unavailable. Reload to retry.');});
       $('cloud-login').onclick=async()=>{
