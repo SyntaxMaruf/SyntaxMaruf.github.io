@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, get hasLocalData(){const data=local();return !!(data?.profile||data?.entries?.length||data?.history?.length)}, migrate, sharedBreakroom, setBreakroomVisibility, breakroom, request, signIn};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, get hasLocalData(){const data=local();return !!(data?.profile||data?.entries?.length||data?.history?.length)}, migrate, sharedBreakroom, setBreakroomVisibility, breakroom, request};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -233,6 +233,7 @@ async function breakroom(method='GET',patch){
         } catch(err) {say('Sign-in failed: '+err.message+'. Your browser diary is unchanged. Allow pop-ups and try again.');return false;}
         finally{$('cloud-login').disabled=false;}
       }
+      cloud.signIn=signIn;
       $('cloud-login').onclick=signIn;
       $('cloud-logout').onclick=async()=>{if(confirm('Sign out? Save your current draft first. Online records will stay in your account.')){if(writing){say('Wait for the current save to finish before signing out.');return;}await sdk.signOut(auth);}};
       $('cloud-migrate').onclick=()=>migrate();
