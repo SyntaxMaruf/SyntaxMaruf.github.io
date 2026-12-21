@@ -32,7 +32,7 @@
   let sdk, auth, db, user = null, writing = 0, error = null, stop = [];
   let resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, get hasLocalData(){const data=local();return !!(data?.profile||data?.entries?.length||data?.history?.length)}, migrate, sharedBreakroom, setBreakroomVisibility, breakroom, request};
+  const cloud = window.ProgressDiaryCloud = {ready, get signedIn() { return !!user; }, get accountId(){return user?.uid||null}, get isBreakroomOwner(){return user?.uid==='8aNbVdCkpbPIwa1efxzy8OILYzr1'}, get hasLocalData(){const data=local();return !!(data?.profile||data?.entries?.length||data?.history?.length)}, migrate, sharedBreakroom, setBreakroomVisibility, breakroom, request, signIn};
   const bar = document.createElement('section');
   bar.className = 'cloud-account';
   bar.setAttribute('aria-label', 'Google account and sync');
@@ -223,15 +223,17 @@ async function breakroom(method='GET',patch){
         window.dispatchEvent(new CustomEvent('progressdiary:auth',{detail:{signedIn:!!user}}));
         if(initial){initial=false;resolveReady();} else refresh(true);
       },err=>{error=err;resolveReady();say('Google sign-in is unavailable. Reload to retry.');});
-      $('cloud-login').onclick=async()=>{
-        if(window.ProgressDiaryDirty&&!confirm('Save your draft before changing accounts. Continue and discard only the unsaved draft?'))return;
+      async function signIn(){
+        if(window.ProgressDiaryDirty&&!confirm('Save your draft before changing accounts. Continue and discard only the unsaved draft?'))return false;
         $('cloud-login').disabled=true;
         try {
           const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
           await sdk.signInWithPopup(auth,provider);
-        } catch(err) {say('Sign-in failed: '+err.message+'. Your browser diary is unchanged. Allow pop-ups and try again.');}
+          return true;
+        } catch(err) {say('Sign-in failed: '+err.message+'. Your browser diary is unchanged. Allow pop-ups and try again.');return false;}
         finally{$('cloud-login').disabled=false;}
-      };
+      }
+      $('cloud-login').onclick=signIn;
       $('cloud-logout').onclick=async()=>{if(confirm('Sign out? Save your current draft first. Online records will stay in your account.')){if(writing){say('Wait for the current save to finish before signing out.');return;}await sdk.signOut(auth);}};
       $('cloud-migrate').onclick=()=>migrate();
     } catch(err) {error=err;resolveReady();say('Cloud connection could not load. Browser-only records are still available; refresh to retry.');}
