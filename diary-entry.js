@@ -54,7 +54,7 @@
     const syncButton = () => {
       const login = nativeLogin();
       button.disabled = !login || login.disabled || busy;
-      if (!busy) label.textContent = button.disabled ? 'Connecting to Google…' : 'Continue with Google';
+      if (!busy) label.textContent = button.disabled ? 'Connecting to Google…' : 'Start your private diary';
     };
     button.addEventListener('click', () => {
       const login = nativeLogin();
@@ -65,7 +65,7 @@
       if (cloud && cloud.signIn) cloud.signIn().then(ok => {
         if (!ok && !window.ProgressDiaryCloud?.signedIn) {
           button.disabled = false;
-          label.textContent = 'Try Google sign-in again';
+          label.textContent = 'Start your private diary';
           status.textContent = 'Google sign-in did not complete. Please try again.';
         }
       }).catch(() => {
