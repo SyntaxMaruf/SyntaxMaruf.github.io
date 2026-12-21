@@ -20,7 +20,7 @@ ProgressDiary includes a weekly planner, daily log, reports, motivation, setting
 - Migration keeps the original browser copy and preserves existing online records. Conflicting same-date browser records are retained in version history.
 - Account records are stored in the ProgressDiary Firebase project and sync through the app.
 - Use History & backups to export and protect your records.
-- Friday Daily Log includes a Jumma Market Yes/No field.
+- On Fridays, the Jumu’ah prayer row inside Daily Log’s prayer tracker has exactly two choices: Yes and No. All other prayer options remain unchanged.
 
 ## 🛠 Edit the website
 - `index.html`: portfolio home page and sections.
