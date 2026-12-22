@@ -1,4 +1,4 @@
-# SyntaxMaruf Portfolio 🌿
+## 🎨 Version 5.0 — A unified premium color theme\n\n- Applied a calm teal, mist-blue and soft green background across all diary pages.\n- Updated panels, forms, tables, prayer tracker and navigation surfaces for consistent contrast and readability.\n- Kept saved data and diary calculations unchanged.\n\n# SyntaxMaruf Portfolio 🌿
 
 I am Maruf Billah, a Computer Science and Engineering student at Daffodil International University.
 Now I am in First year, 3rd semester.
