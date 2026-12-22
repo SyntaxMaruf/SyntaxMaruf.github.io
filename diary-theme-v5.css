@@ -72,3 +72,35 @@ button.primary:hover,.button.primary:hover{filter:brightness(1.07);transform:tra
  .topbar{background:rgba(249,252,255,.9)!important}
 }
 @media(prefers-reduced-transparency:reduce){.panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar{backdrop-filter:none}}
+
+
+/* Stronger page canvas: keep the mixed-color background visible behind every view. */
+html,body{background-color:#eaf1f5!important}
+body{
+ background-image:
+  radial-gradient(ellipse 72% 42% at 0% 0%,rgba(149,211,193,.48),transparent 72%),
+  radial-gradient(ellipse 70% 48% at 100% 5%,rgba(153,185,235,.42),transparent 70%),
+  radial-gradient(ellipse 72% 50% at 88% 100%,rgba(208,184,235,.34),transparent 72%),
+  radial-gradient(ellipse 65% 45% at 0% 100%,rgba(247,204,173,.28),transparent 70%),
+  linear-gradient(135deg,#e8f3ef 0%,#e9f0f8 48%,#f0ebf7 100%)!important;
+ background-attachment:fixed!important;
+}
+#root{min-height:100vh;background:transparent!important}
+#root>.app-shell{
+ min-height:100vh;
+ background:
+  radial-gradient(ellipse 72% 42% at 0% 0%,rgba(149,211,193,.48),transparent 72%),
+  radial-gradient(ellipse 70% 48% at 100% 5%,rgba(153,185,235,.42),transparent 70%),
+  radial-gradient(ellipse 72% 50% at 88% 100%,rgba(208,184,235,.34),transparent 72%),
+  radial-gradient(ellipse 65% 45% at 0% 100%,rgba(247,204,173,.28),transparent 70%),
+  linear-gradient(135deg,#e8f3ef 0%,#e9f0f8 48%,#f0ebf7 100%)!important;
+ background-attachment:fixed!important;
+}
+.main-wrap,.content{background:transparent!important}
+.content{position:relative}
+.content:after{
+ content:"";position:fixed;inset:80px 0 0 245px;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(rgba(67,111,143,.13) .8px,transparent .8px);
+ background-size:22px 22px;opacity:.5;
+}
+@media(max-width:800px){.content:after{inset:68px 0 0 0}}
