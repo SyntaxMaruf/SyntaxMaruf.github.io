@@ -104,3 +104,115 @@ body{
  background-size:22px 22px;opacity:.5;
 }
 @media(max-width:800px){.content:after{inset:68px 0 0 0}}
+
+
+/* ProgressDiary 5.1 — deep jewel-tone workspace (not a black theme). */
+:root{
+ --pd-deep-ink:#eaf4f6;--pd-deep-muted:#a9c0c9;
+ --pd-deep-border:rgba(143,190,197,.22);
+ --pd-deep-teal:#56c2b2;--pd-deep-blue:#82aee8;
+}
+html,body{background:#102b3a!important;color:#eaf4f6!important}
+body{
+ background:
+  radial-gradient(ellipse 78% 48% at 0% 0%,rgba(35,119,111,.48),transparent 72%),
+  radial-gradient(ellipse 66% 54% at 100% 0%,rgba(54,87,145,.48),transparent 72%),
+  radial-gradient(ellipse 70% 48% at 85% 100%,rgba(100,65,125,.32),transparent 70%),
+  radial-gradient(ellipse 65% 42% at 0% 100%,rgba(139,91,63,.2),transparent 72%),
+  linear-gradient(135deg,#102c3b 0%,#18384b 48%,#252b4b 100%)!important;
+ background-attachment:fixed!important;
+}
+#root,#root>.app-shell{
+ background:
+  radial-gradient(ellipse 78% 48% at 0% 0%,rgba(35,119,111,.48),transparent 72%),
+  radial-gradient(ellipse 66% 54% at 100% 0%,rgba(54,87,145,.48),transparent 72%),
+  radial-gradient(ellipse 70% 48% at 85% 100%,rgba(100,65,125,.32),transparent 70%),
+  linear-gradient(135deg,#102c3b 0%,#18384b 48%,#252b4b 100%)!important;
+ background-attachment:fixed!important;
+}
+.main-wrap,.content{background:transparent!important;color:#eaf4f6!important}
+.topbar{
+ background:rgba(14,35,49,.86)!important;border-bottom:1px solid rgba(132,177,190,.2)!important;
+ box-shadow:0 10px 32px rgba(2,12,22,.2)!important;color:#eaf4f6!important;
+}
+.sidebar{
+ background:linear-gradient(165deg,#0c2232 0%,#123b4a 55%,#24445e 100%)!important;
+ border-right:1px solid rgba(136,190,194,.2)!important;
+}
+.sidebar nav button{color:#c0d4da!important}
+.sidebar nav button.active{
+ color:#f3ffff!important;background:linear-gradient(100deg,rgba(61,168,151,.32),rgba(91,119,190,.28))!important;
+ border:1px solid rgba(135,212,198,.22)!important;
+}
+.page-heading h1,.page-heading h2,.page-heading .title{color:#f0f7fa!important}
+.page-heading .eyebrow{color:#7fd2c4!important}
+.welcome-panel{
+ background:linear-gradient(115deg,#174e58 0%,#245b70 52%,#454879 100%)!important;
+ border:1px solid rgba(163,218,218,.28)!important;
+ color:#f5fbff!important;box-shadow:0 22px 52px rgba(2,12,24,.26)!important;
+}
+.welcome-panel h2,.welcome-panel p,.welcome-panel .eyebrow{color:#f5fbff!important}
+.panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar,
+.stat-grid .stat{
+ color:#eaf4f6!important;
+ background:linear-gradient(145deg,rgba(31,62,79,.96),rgba(26,48,70,.94))!important;
+ border:1px solid var(--pd-deep-border)!important;
+ box-shadow:0 16px 38px rgba(2,13,25,.2),inset 0 1px 0 rgba(209,244,241,.07)!important;
+ backdrop-filter:blur(16px);
+}
+.panel:nth-of-type(4n+1),.panel:nth-of-type(4n+2),
+.panel:nth-of-type(4n+3),.panel:nth-of-type(4n){
+ background:linear-gradient(145deg,rgba(31,62,79,.97),rgba(26,48,70,.94))!important;
+}
+.stat-grid .stat:nth-child(4n+1){border-top:3px solid #9b91e6!important;background:linear-gradient(145deg,#29375d,#28334e)!important}
+.stat-grid .stat:nth-child(4n+2){border-top:3px solid #61cbb6!important;background:linear-gradient(145deg,#204d55,#25434f)!important}
+.stat-grid .stat:nth-child(4n+3){border-top:3px solid #e4b477!important;background:linear-gradient(145deg,#514052,#3c3a4e)!important}
+.stat-grid .stat:nth-child(4n){border-top:3px solid #82b9ed!important;background:linear-gradient(145deg,#25445e,#293a58)!important}
+.panel h2,.panel h3,.panel h4,.panel strong,.stat strong,.stat .value,
+.panel-heading,.panel-title,.stat-label{color:#edf7fa!important}
+.panel p,.panel small,.stat small,.stat .label,.muted,.app-footer{color:#aec4ce!important}
+.stat-icon{
+ background:linear-gradient(145deg,#315f68,#3d5076)!important;color:#a8f0df!important;
+ border:1px solid rgba(169,229,222,.16)!important;box-shadow:0 7px 18px rgba(0,0,0,.14)!important;
+}
+input,select,textarea{
+ background:#203d50!important;color:#f0f7fa!important;border:1px solid #426477!important;
+}
+input::placeholder,textarea::placeholder{color:#9bb4bf!important}
+input:focus,select:focus,textarea:focus{border-color:#62c4b5!important;box-shadow:0 0 0 3px rgba(86,194,178,.17)!important}
+button.primary,.button.primary{
+ background:linear-gradient(115deg,#238b83,#416eaa)!important;color:#fff!important;
+ box-shadow:0 8px 22px rgba(14,119,117,.24)!important;
+}
+button:not(.primary){accent-color:#61c7b7}
+.weekday-tabs,.routine-tools,.save-bar{
+ background:rgba(24,50,67,.92)!important;border-color:#3c5a6b!important;color:#dcecf0!important;
+}
+.weekday-tabs button{color:#bfd2d9!important}
+.weekday-tabs button.selected{background:linear-gradient(120deg,#285e61,#354f79)!important;color:#efffff!important}
+.hour-slot,.activity-cell,.day-table td{
+ background:rgba(37,66,83,.86)!important;border-color:#426173!important;color:#e3f0f3!important;
+}
+.day-table th{background:#294c60!important;color:#c9e5e7!important}
+.prayer-row,.jummah-prayer-row{
+ background:linear-gradient(100deg,rgba(31,76,76,.9),rgba(39,58,88,.92))!important;
+ border-color:#426b70!important;color:#e7f6f4!important;
+}
+.jummah-prayer-options label{background:#294b5a!important;color:#eaf7f6!important;border-color:#4d7c7e!important}
+.jummah-prayer-options label:has(input:checked){background:#286b64!important;color:#fff!important}
+.quote-hero,.reflection,.comparison,.week-notice{
+ background:linear-gradient(120deg,rgba(35,83,82,.92),rgba(46,60,94,.92))!important;
+ border:1px solid rgba(137,193,193,.24)!important;color:#eaf6f4!important;
+}
+.status-badge{background:#29485a!important;color:#d8eaf0!important}
+.status-badge.complete{background:#205b4c!important;color:#b8f0d5!important}
+.status-badge.unsaved{background:#604d32!important;color:#ffe1a9!important}
+.modal-backdrop{background:rgba(3,13,24,.72)!important;backdrop-filter:blur(7px)}
+.editor-modal{background:linear-gradient(145deg,#1d3b4d,#1e3048)!important;color:#eef7fa!important}
+.app-footer{border-top-color:rgba(145,185,195,.2)!important}
+a{color:#86d7d0}
+.content:after{background-image:radial-gradient(rgba(155,207,216,.15) .8px,transparent .8px)!important;opacity:.65}
+@media(max-width:700px){
+ .topbar{background:rgba(14,35,49,.94)!important}
+ .content{background:transparent!important}
+}
