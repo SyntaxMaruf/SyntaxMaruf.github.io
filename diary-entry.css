@@ -152,3 +152,93 @@ input:focus,select:focus,textarea:focus{
 @media(prefers-reduced-transparency:reduce){
   .panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar{backdrop-filter:none}
 }
+
+
+/* ProgressDiary 5.1 — accessibility and contrast correction across all modules. */
+:root{
+  --ink:#203746;--muted:#526b78;--paper:#edf3f3;--line:#d3e1e2;
+  --navy:#172d3b;--teal:#176f70;
+}
+body, .app-shell, .main-wrap, .content{color:#203746}
+.page-heading h1,.page-heading h2,.page-heading h3,
+.panel h1,.panel h2,.panel h3,.stat h1,.stat h2,.stat h3,
+.rhythm-panel h1,.rhythm-panel h2,.rhythm-panel h3{color:#203746}
+.page-heading .eyebrow,.panel .eyebrow,.stat .eyebrow{color:#426b76}
+.muted,.page-heading .muted,.panel .muted,.stat p,.footnote,
+.input-note,.field>small{color:#526b78}
+.panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar,
+.release-card,.report-panel,.report-period-panel,.exact-values-panel{
+  color:#203746;background:#fff;border-color:#d3e1e2;
+}
+.panel p,.panel label,.panel li,.panel td,.panel th,
+.stat p,.stat>div>span,.rhythm-panel p{color:#304d5b}
+.panel-heading h2,.panel-heading h3{color:#203746}
+.panel-heading>svg,.panel-heading .lucide{color:#426f78}
+.welcome-panel{color:#f7fbfc}
+.welcome-panel h1,.welcome-panel h2,.welcome-panel h3,
+.welcome-panel p,.welcome-panel .eyebrow,.welcome-panel span{color:#f7fbfc}
+.sidebar{color:#e6f0f2}
+.sidebar .brand,.sidebar nav button,.sidebar .private-card strong{color:#eaf3f5}
+.sidebar nav button{font-weight:600}
+.sidebar nav button.active{color:#fff;background:#285466;border-color:#477888}
+.sidebar-label,.private-card p,.portfolio-link,.signout{color:#b7cbd0}
+.topbar,.topbar .breadcrumb,.topbar .breadcrumb strong,.topbar .account,
+.topbar .private-pill{color:#294653}
+input,select,textarea{
+  color:#203746;background:#fff;border-color:#b9cdd0;
+}
+input::placeholder,textarea::placeholder{color:#647d87;opacity:1}
+button,.button{color:#294653}
+.button.primary,button.primary{background:#176f70;color:#fff;border-color:#176f70}
+.button.primary:hover,button.primary:hover{background:#125d60;color:#fff}
+.button.ghost,.ghost{background:#fff;color:#294f5d;border:1px solid #b9cdd0}
+.text-link{color:#126d78}
+.weekday-tabs{background:#fff;border-color:#c8d9dc}
+.weekday-tabs button{color:#405f6a}
+.weekday-tabs button.selected{background:#176f70;color:#fff}
+.hour-slot{background:#f5f9f9;color:#385965;border-color:#c4d6d8}
+.hour-slot strong,.hour-slot .slot-time,.slot-edit{color:#385965}
+.activity-cell{background:#f1f7f6;color:#345864;border-color:#c3d7d7}
+.day-table th{background:#e9f1f3;color:#365d6a}
+.day-table td,.day-table td:first-child{color:#34515d}
+.day-table td small{color:#5c737d}
+.prayer-row{color:#34515d}
+.prayer-row select{color:#203746;background:#fff}
+.status-badge{background:#e8f0f1;color:#365966}
+.status-badge.complete{background:#e1f1e8;color:#236b4d}
+.status-badge.unsaved{background:#f8efdc;color:#76551c}
+.week-notice,.comparison,.reflection,.quote-hero{
+  color:#294a58;border-color:#cbdcdd;
+}
+.week-notice strong,.comparison strong,.reflection strong{color:#203746}
+.week-notice p,.reflection p{color:#405f6b}
+.quote-hero{background:#e7f0f1}
+.quote-hero h2{color:#294f5b}
+.quote-hero>span{color:#4f707b}
+.report-metrics>div,.report-metrics strong{color:#315e6b}
+.report-metrics small{color:#536f7a}
+.save-bar>div{color:#405f6b}
+.app-footer,.app-footer>span,.app-footer>span:first-child,
+.app-footer>span:first-child>span:last-child,.made-by{color:#526f79}
+.progress-trend,.progress-trend *,.exact-values-panel,.exact-values-panel *{
+  color:#294957;
+}
+.progress-trend svg text,.progress-trend svg tspan,
+.rhythm-panel svg text,.rhythm-panel svg tspan,
+.overview-grid svg text,.overview-grid svg tspan{
+  fill:#365967!important;color:#365967!important;
+}
+.progress-trend svg line,.progress-trend svg path,
+.rhythm-panel svg line,.rhythm-panel svg path{stroke-opacity:1}
+.overview-grid .panel{background:#fff;color:#203746}
+.overview-grid .panel p,.overview-grid .panel span,
+.overview-grid .panel small,.overview-grid .panel strong{color:#365563}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:3px solid #287e86;outline-offset:3px;
+}
+@media(max-width:800px){
+  .page-heading h1{color:#203746}
+  .topbar .breadcrumb,.topbar .breadcrumb strong{color:#294653}
+  .sidebar nav button{color:#eaf3f5}
+}
