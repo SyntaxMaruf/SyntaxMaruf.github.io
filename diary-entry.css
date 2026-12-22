@@ -72,3 +72,83 @@ body.pd-authenticated .panel,body.pd-authenticated .stat,body.pd-authenticated .
 body.pd-authenticated .welcome-panel{background:linear-gradient(125deg,#e5f1ef,#eef2f8);border-color:#dce8e7;box-shadow:0 12px 30px #294b4a0b}
 body.pd-authenticated .panel-heading{border-color:#e8efee}
 @media(max-width:800px){body.pd-authenticated .content:before{inset:68px 0 0 0}.jummah-prayer-row{align-items:flex-start}.jummah-prayer-options{width:100%}.jummah-prayer-options label{flex:1;justify-content:center}}
+
+
+/* ProgressDiary 5.0 — unified calm teal workspace across every diary page. */
+:root{
+  --ink:#203746;--muted:#637d86;--paper:#eaf2f2;--line:#d6e4e4;
+  --navy:#172d3b;--teal:#267f7d;--purple:#4e9b9b;
+}
+html{min-height:100%;background:#eaf2f2}
+body{
+  min-height:100vh;color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(190,220,213,.72),transparent 34%),
+    radial-gradient(ellipse at 94% 12%,rgba(194,211,230,.62),transparent 36%),
+    linear-gradient(135deg,#eaf3f1 0%,#edf2f7 52%,#e6f0ef 100%);
+  background-attachment:fixed;
+}
+.app-shell,.main-wrap{background:transparent}
+.main-wrap{min-height:100vh}
+.topbar{
+  background:rgba(247,251,250,.84);
+  border-bottom:1px solid rgba(178,202,202,.62);
+  box-shadow:0 5px 24px rgba(35,73,78,.045);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.content{position:relative;isolation:isolate}
+.content:before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  inset:80px 0 0 245px;opacity:.48;
+  background-image:radial-gradient(rgba(67,126,126,.13) .75px,transparent .75px);
+  background-size:23px 23px;
+  mask-image:linear-gradient(to bottom,#000 0%,transparent 88%)
+}
+.panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar,.release-card{
+  background:rgba(250,253,252,.88);
+  border-color:rgba(194,214,213,.82);
+  box-shadow:0 12px 32px rgba(38,75,78,.075),0 2px 8px rgba(38,75,78,.035);
+  backdrop-filter:blur(10px)
+}
+.welcome-panel{
+  background:linear-gradient(125deg,rgba(215,235,229,.96),rgba(224,232,244,.94));
+  border-color:#cbdedc;box-shadow:0 14px 34px rgba(38,75,78,.07)
+}
+.stat{background:rgba(250,253,252,.92)}
+input,select,textarea{
+  background:rgba(255,255,255,.86);border-color:#cfdfdf;color:#29434d
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid rgba(64,145,145,.42);border-color:#6aa9a5
+}
+.weekday-tabs,.routine-tools .weekday-tabs,.save-bar{
+  background:rgba(249,252,251,.9);border-color:#d2e2e1
+}
+.hour-slot{background:rgba(247,251,250,.84);border-color:#d1e1df;color:#54747a}
+.day-table th{color:#537b80}
+.day-table td{border-bottom-color:#e3eceb}
+.activity-cell{background:rgba(239,246,245,.88);border-color:#d2e1df;color:#47666d}
+.prayer-row{border-bottom-color:#e1ebea;color:#45676e}
+.empty-icon,.date-square,.range-preview{background:#e6f0ef;color:#53878a}
+.reflection,.comparison,.quote-hero{background:rgba(229,239,239,.84)}
+.quote-hero{color:#3f777b}
+.quote-hero>span{color:#66888c}
+.week-notice{background:rgba(237,246,245,.92);border-color:#cfe1df}
+.budget-message{background:#e6f3ed;color:#3e7662}
+.status-badge{background:#e7efef;color:#52747a}
+.status-badge.complete{background:#e2f2e9;color:#34785c}
+.status-badge.unsaved{background:#f7f0df;color:#98753c}
+.app-footer{border-top-color:#d3e2e0;color:#648087}
+.made-by{color:#648087}
+.editor-modal{background:rgba(250,253,252,.97)}
+.modal-backdrop{background:rgba(18,39,49,.56)}
+.jummah-prayer-row{background:rgba(230,242,238,.8);border-color:#c8dfd8}
+.jummah-prayer-options label{background:rgba(255,255,255,.84);border-color:#c8dcda;color:#315e60}
+.jummah-prayer-options label:has(input:checked){background:#dcefe8;border-color:#6eaaa0;color:#245d58}
+@media(max-width:800px){
+  .content:before{inset:68px 0 0 0}
+  .topbar{background:rgba(247,251,250,.9)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar{backdrop-filter:none}
+}
