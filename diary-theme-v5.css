@@ -1,0 +1,74 @@
+/* ProgressDiary 5.0 — expressive, multi-tone visual system.
+   Loaded last from progressdiary.html so these styles win over legacy page rules. */
+:root{
+ --pd-ink:#203448;--pd-muted:#64788b;--pd-border:rgba(180,201,211,.72);
+ --pd-teal:#237e7a;--pd-blue:#477fbd;--pd-lilac:#8176c9;--pd-coral:#d88772;
+ --pd-mint:#dcefe8;--pd-sky:#e1ecf8;--pd-lav:#eee9fa;--pd-peach:#fae9df;
+}
+html,body{min-height:100%;background:#e9eff5!important}
+body{
+ color:var(--pd-ink)!important;
+ background:
+  radial-gradient(ellipse at 4% 4%,rgba(154,211,194,.62),transparent 31%),
+  radial-gradient(ellipse at 97% 7%,rgba(164,190,235,.58),transparent 33%),
+  radial-gradient(ellipse at 82% 88%,rgba(217,190,235,.34),transparent 34%),
+  radial-gradient(ellipse at 12% 92%,rgba(246,205,181,.30),transparent 32%),
+  linear-gradient(135deg,#eaf3f0 0%,#edf1f8 48%,#f0edf8 100%)!important;
+ background-attachment:fixed!important;
+}
+#root,.app-shell,.main-wrap,.content{background:transparent!important}
+.topbar{background:rgba(250,252,255,.78)!important;border-bottom:1px solid rgba(180,201,211,.7)!important;box-shadow:0 8px 30px rgba(39,66,93,.07)!important;backdrop-filter:blur(20px)}
+.sidebar{background:linear-gradient(165deg,#172d40 0%,#1c3e50 58%,#245b61 100%)!important;box-shadow:12px 0 40px rgba(28,54,73,.12)}
+.sidebar .brand-mark{background:linear-gradient(145deg,#7bd0bd,#8db5ec)!important;color:#17374a!important;box-shadow:0 5px 18px #79c6bd44}
+.sidebar nav button.active{background:linear-gradient(100deg,rgba(112,196,184,.24),rgba(133,162,225,.18))!important;border:1px solid rgba(174,221,218,.2)}
+.sidebar nav button:hover{background:rgba(255,255,255,.09)!important}
+.page-heading{margin-bottom:24px}
+.page-heading .eyebrow{color:#477e83!important;letter-spacing:.14em}
+.page-heading h1{color:#1d3448!important}
+.welcome-panel{
+ background:linear-gradient(112deg,rgba(24,55,77,.97) 0%,rgba(39,91,105,.94) 54%,rgba(103,128,171,.88) 100%)!important;
+ border:1px solid rgba(255,255,255,.22)!important;
+ box-shadow:0 20px 48px rgba(30,68,91,.2)!important;color:#f6fbff!important;overflow:hidden;
+}
+.welcome-panel h2,.welcome-panel p,.welcome-panel .eyebrow{color:#f6fbff!important}
+.stat-grid .stat,.panel,.rhythm-panel,.editor-modal,.onboard-card,.save-bar{
+ background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(245,250,253,.83))!important;
+ border:1px solid var(--pd-border)!important;
+ box-shadow:0 12px 34px rgba(45,72,102,.085),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ backdrop-filter:blur(14px);
+}
+.stat-grid .stat{position:relative;overflow:hidden}
+.stat-grid .stat:nth-child(4n+1){border-top:4px solid #8b82d5!important;background:linear-gradient(145deg,#fff 0%,#f0edff 100%)!important}
+.stat-grid .stat:nth-child(4n+2){border-top:4px solid #55aaa5!important;background:linear-gradient(145deg,#fff 0%,#eaf8f4 100%)!important}
+.stat-grid .stat:nth-child(4n+3){border-top:4px solid #e1ad68!important;background:linear-gradient(145deg,#fff 0%,#fff5e9 100%)!important}
+.stat-grid .stat:nth-child(4n){border-top:4px solid #78a7d7!important;background:linear-gradient(145deg,#fff 0%,#edf4fd 100%)!important}
+.stat-icon{width:42px;height:42px;border-radius:14px!important;display:grid;place-items:center;background:linear-gradient(145deg,#e1f3ef,#e5eafb)!important;color:#3f7e8a!important;box-shadow:0 5px 14px rgba(64,111,137,.1)}
+.panel-heading>svg,.panel-heading .lucide{color:#538e91}
+.panel:nth-of-type(4n+1){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,246,255,.88))!important}
+.panel:nth-of-type(4n+2){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,249,245,.88))!important}
+.panel:nth-of-type(4n+3){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(249,244,255,.88))!important}
+.panel:nth-of-type(4n){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,246,237,.88))!important}
+input,select,textarea{background:rgba(255,255,255,.92)!important;border:1px solid #cbdbe5!important;color:#263f52!important;border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:#69aaa8!important;box-shadow:0 0 0 3px rgba(105,170,168,.16)!important}
+button.primary,.button.primary{background:linear-gradient(115deg,#286f83,#367f9c)!important;box-shadow:0 7px 18px rgba(43,111,131,.2)!important}
+button.primary:hover,.button.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.weekday-tabs,.weekday-tabs button,.routine-tools{border-color:#d3e0e9}
+.weekday-tabs button.selected{background:linear-gradient(120deg,#d8eee8,#e3eafa)!important;color:#285e68!important}
+.hour-slot,.activity-cell{background:linear-gradient(135deg,#f2f8f7,#edf2fa)!important;border-color:#d3e1e8!important}
+.day-table th{background:#e7f0f5!important;color:#45677a!important}
+.day-table td{border-bottom-color:#e4ebf0!important}
+.prayer-row,.jummah-prayer-row{background:linear-gradient(100deg,#edf8f4,#edf2fb)!important;border-color:#d2e4df!important}
+.quote-hero,.reflection,.comparison{background:linear-gradient(120deg,#e5f2ee,#e9edfa)!important;border:1px solid #d0e0e4!important}
+.status-badge.complete{background:#dff3e8!important;color:#287653!important}
+.status-badge.unsaved{background:#fff0d9!important;color:#94652c!important}
+.modal-backdrop{background:rgba(18,37,55,.58)!important;backdrop-filter:blur(5px)}
+.editor-modal{background:rgba(250,253,255,.98)!important}
+.app-footer{border-top-color:#d0dce5!important;color:#657e8d!important}
+@media(max-width:700px){
+ .content{padding-left:16px!important;padding-right:16px!important}
+ .welcome-panel{border-radius:20px!important}
+ .stat-grid{gap:12px!important}
+ .stat-grid .stat{border-radius:17px!important}
+ .topbar{background:rgba(249,252,255,.9)!important}
+}
+@media(prefers-reduced-transparency:reduce){.panel,.stat,.rhythm-panel,.editor-modal,.onboard-card,.save-bar{backdrop-filter:none}}
